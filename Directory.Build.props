@@ -1,0 +1,14 @@
+<Project>
+  <!-- Shared settings for every project in the solution.
+       Each project declares its own <TargetFrameworks>: net8.0 (macOS backend, via the
+       Accessibility API) and net8.0-windows (Windows backend, via UIA / FlaUI). -->
+  <PropertyGroup>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Company>Shift</Company>
+    <Product>Shift.Driver</Product>
+    <!-- Required by [LibraryImport] source-generated P/Invoke (macOS AX interop). -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+</Project>

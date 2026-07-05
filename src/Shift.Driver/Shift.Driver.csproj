@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- net8.0 build carries the macOS backend; net8.0-windows carries the UIA backend. -->
+    <TargetFrameworks>net8.0;net8.0-windows</TargetFrameworks>
+    <RootNamespace>Shift.Driver</RootNamespace>
+    <AssemblyName>Shift.Driver</AssemblyName>
+  </PropertyGroup>
+
+  <!-- Windows-only: FlaUI (in-process UIA client with CacheRequest batching). -->
+  <ItemGroup Condition="'$(TargetFramework)' == 'net8.0-windows'">
+    <PackageReference Include="FlaUI.UIA3" Version="4.0.0" />
+  </ItemGroup>
+
+  <!-- Compile each platform backend only into the matching target framework. -->
+  <ItemGroup Condition="'$(TargetFramework)' != 'net8.0-windows'">
+    <Compile Remove="Windows/**/*.cs" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net8.0-windows'">
+    <Compile Remove="Mac/**/*.cs" />
+  </ItemGroup>
+
+</Project>

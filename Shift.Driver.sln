@@ -1,0 +1,34 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{D35703ED-B561-43DF-B3EA-FDD964832839}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Shift.Driver", "src\Shift.Driver\Shift.Driver.csproj", "{E485FE24-2ABD-4313-8A65-B26196CF9A9B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Shift.Driver.Mcp", "src\Shift.Driver.Mcp\Shift.Driver.Mcp.csproj", "{8BF5B540-8D64-47E5-AF59-2B0D8FD604FE}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{E485FE24-2ABD-4313-8A65-B26196CF9A9B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E485FE24-2ABD-4313-8A65-B26196CF9A9B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E485FE24-2ABD-4313-8A65-B26196CF9A9B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E485FE24-2ABD-4313-8A65-B26196CF9A9B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8BF5B540-8D64-47E5-AF59-2B0D8FD604FE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8BF5B540-8D64-47E5-AF59-2B0D8FD604FE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8BF5B540-8D64-47E5-AF59-2B0D8FD604FE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8BF5B540-8D64-47E5-AF59-2B0D8FD604FE}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{E485FE24-2ABD-4313-8A65-B26196CF9A9B} = {D35703ED-B561-43DF-B3EA-FDD964832839}
+		{8BF5B540-8D64-47E5-AF59-2B0D8FD604FE} = {D35703ED-B561-43DF-B3EA-FDD964832839}
+	EndGlobalSection
+EndGlobal
