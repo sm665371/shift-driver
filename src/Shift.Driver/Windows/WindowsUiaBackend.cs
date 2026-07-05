@@ -85,10 +85,10 @@ internal sealed class WindowsUiaBackend : IShiftBackend
             return null;
 
         var controlType = SafeControlType(element);
-        var name = element.Properties.Name.ValueOrDefault;
-        var automationId = element.Properties.AutomationId.ValueOrDefault;
-        var offscreen = element.Properties.IsOffscreen.ValueOrDefault;
-        var enabled = element.Properties.IsEnabled.ValueOrDefault;
+        var name = SafeGet(() => element.Properties.Name.ValueOrDefault, string.Empty);
+        var automationId = SafeGet(() => element.Properties.AutomationId.ValueOrDefault, string.Empty);
+        var offscreen = SafeGet(() => element.Properties.IsOffscreen.ValueOrDefault, false);
+        var enabled = SafeGet(() => element.Properties.IsEnabled.ValueOrDefault, true);
 
         if (_options.PruneOffscreen && offscreen)
             return null;
@@ -219,6 +219,15 @@ internal sealed class WindowsUiaBackend : IShiftBackend
     {
         try { return element.Properties.ControlType.ValueOrDefault; }
         catch { return ControlType.Custom; }
+    }
+
+    // Cached UIA property reads can throw "Value does not fall within the expected range"
+    // for elements the cache couldn't fully resolve; a single bad node must not sink the
+    // whole snapshot walk. Mirror the defensive style of SafeControlType/SafeChildren.
+    private static T SafeGet<T>(Func<T> read, T fallback)
+    {
+        try { return read(); }
+        catch { return fallback; }
     }
 
     private static AutomationElement[] SafeChildren(AutomationElement element)
